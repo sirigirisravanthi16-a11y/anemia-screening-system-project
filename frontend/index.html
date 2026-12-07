@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HemoVision — AI Anemia Screening Research Prototype</title>
+<script>
+  // Backend API hosted on Render (will be updated after Render deploy)
+  window.__HEMOVISION_API__ = 'https://hemovision-ml-api.onrender.com';
+</script>
+<style>
+:root{--bg:#f6f8fb;--card:#ffffff;--ink:#12263a;--muted:#5b6b7b;--accent:#0e7490;--accent2:#155e75;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--line:#dbe4ee;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#0e7490,#155e75);color:#fff;padding:2.2rem 1.2rem;text-align:center}
+header h1{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:700}
+header p{opacity:.92;max-width:760px;margin:.6rem auto 0;font-size:1.02rem}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:.28rem .8rem;border-radius:999px;font-size:.8rem}
+main{max-width:980px;margin:0 auto;padding:1.6rem 1rem 4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin-bottom:1.2rem;box-shadow:0 1px 3px rgba(16,42,67,.06)}
+.card h2{font-size:1.15rem;margin-bottom:.8rem;color:var(--accent2)}
+.step{font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.drop{border:2px dashed #9fb6c9;border-radius:12px;padding:2rem 1rem;text-align:center;cursor:pointer;transition:.15s;background:#fbfdff}
+.drop:hover,.drop.drag{border-color:var(--accent);background:#f0f9fc}
+.drop strong{color:var(--accent2)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+#previewWrap{display:none;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+#previewCanvas{max-width:100%;border:1px solid var(--line);border-radius:10px;cursor:crosshair;background:#0b1622;touch-action:none}
+.roiHint{font-size:.85rem;color:var(--muted)}
+button{font:inherit;border:0;border-radius:10px;padding:.7rem 1.4rem;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff;width:100%;font-size:1.05rem}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+#analyzeBtn{margin-top:1rem}
+.spin{display:inline-block;width:1em;height:1em;border:2px solid #fff;border-bottom-color:transparent;border-radius:50%;animation:r 0.8s linear infinite;vertical-align:-2px;margin-right:.4rem}
+@keyframes r{to{transform:rotate(360deg)}}
+.hidden{display:none}
+.spin.hidden{display:none}
+#result .verdict{font-size:1.35rem;font-weight:800;letter-spacing:.02em;padding:.9rem 1.1rem;border-radius:12px;text-align:center}
+.v-pos{background:#fef2f2;color:var(--bad);border:1px solid #fecaca}
+.v-neg{background:#f0fdf4;color:var(--ok);border:1px solid #bbf7d0}
+.scores{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.score{flex:1;min-width:140px;background:#f4f8fb;border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center}
+.score .num{font-size:1.7rem;font-weight:800;color:var(--accent2)}
+.score .lbl{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.qc li{list-style:none;padding:.3rem 0;font-size:.95rem}
+.qc-ok{color:var(--ok)} .qc-warn{color:var(--warn)}
+.note{font-size:.9rem;color:var(--muted)}
+.disclaimer{background:#fffbeb;border:1px solid #fde68a;color:#78350f;padding:.9rem 1.1rem;border-radius:12px;font-size:.9rem;margin-top:1rem}
+.err{background:#fef2f2;border:1px solid #fecaca;color:var(--bad);padding:.9rem 1.1rem;border-radius:12px;margin-top:1rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem 3rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.kv{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:.35rem 0;font-size:.93rem}
+.kv b{color:var(--accent2)}
+ul.plain{padding-left:1.2rem}
+ul.plain li{margin:.3rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI-Assisted Anemia Screening</h1>
+  <p>From Conjunctival Images — a <b>classical machine-learning research prototype</b> for non-invasive anemia screening research.</p>
+  <div class="badges"><span class="badge">Classical ML only</span><span class="badge">Handcrafted features</span><span class="badge">Patient-level evaluation</span><span class="badge">No deep learning</span><span class="badge">Research prototype — not a diagnosis</span></div>
+</header>
+
+<main>
+  <!-- STEP 1: UPLOAD -->
+  <div class="card" id="uploadCard">
+    <span class="step">Step 1</span>
+    <h2>Upload an eye image</h2>
+    <div class="drop" id="drop">
+      <div style="font-size:2rem">📷</div>
+      <strong>Click to choose an image</strong> or drag & drop it here<br>
+      <span class="hint">PNG or JPEG, up to 15 MB. A close-up of the inner eyelid (palpebral conjunctiva) works best.</span>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg" hidden>
+    </div>
+    <div id="previewWrap">
+      <div style="flex:1;min-width:280px">
+        <canvas id="previewCanvas"></canvas>
+        <p class="roiHint">Drag on the image to select the <b>inner eyelid (pink conjunctiva)</b> region. Leave the selection empty to use the whole image.</p>
+      </div>
+    </div>
+    <button class="btn-primary" id="analyzeBtn" disabled><span class="spin hidden" id="spin"></span><span id="btnTxt">Analyze image</span></button>
+    <p class="hint">Your image is processed in memory and is not stored.</p>
+  </div>
+
+  <!-- STEP 2: RESULT -->
+  <div class="card hidden" id="result">
+    <span class="step">Step 2</span>
+    <h2>Screening result</h2>
+    <div class="verdict" id="verdict"></div>
+    <div class="scores">
+      <div class="score"><div class="num" id="scoreNum">—</div><div class="lbl">Model score</div></div>
+      <div class="score"><div class="num" id="thrNum">0.15</div><div class="lbl">Research threshold</div></div>
+      <div class="score"><div class="num" id="qcNum">—</div><div class="lbl">Quality score</div></div>
+    </div>
+    <p class="note" id="probNote"></p>
+    <h2 style="margin-top:1.2rem">Image quality</h2>
+    <ul class="qc" id="qcList"></ul>
+    <h2 style="margin-top:1.2rem">What this means</h2>
+    <p id="explanation" style="font-size:.97rem"></p>
+    <h2 style="margin-top:1.2rem">Next step</h2>
+    <p style="font-size:.97rem">Confirm with a qualified healthcare professional and a laboratory hemoglobin measurement.</p>
+    <div class="disclaimer" id="disclaimer"></div>
+  </div>
+
+  <div class="card hidden err" id="errorBox"></div>
+
+  <!-- ABOUT -->
+  <div class="grid2">
+    <div class="card">
+      <h2>About the model</h2>
+      <div class="kv"><span>Dataset</span><b>EYES-DEFY-ANEMIA</b></div>
+      <div class="kv"><span>Model</span><b>HistGradientBoosting</b></div>
+      <div class="kv"><span>Features</span><b>324 handcrafted</b></div>
+      <div class="kv"><span>ROI</span><b>Palpebral conjunctiva</b></div>
+      <div class="kv"><span>Preprocessing</span><b>CLAHE</b></div>
+      <div class="kv"><span>Evaluation</span><b>Patient-level, leakage-controlled</b></div>
+      <div class="kv"><span>Locked test set</span><b>55 subjects</b></div>
+      <h2 style="margin-top:1.2rem">Research evaluation</h2>
+      <p class="note" style="margin-bottom:.6rem">Frozen EYES-DEFY test set (n=55) — these numbers describe the research evaluation, not website users.</p>
+      <table>
+        <tr><th>Metric</th><th>Value</th></tr>
+        <tr><td>Accuracy</td><td>85.45%</td></tr>
+        <tr><td>Sensitivity</td><td>86.96%</td></tr>
+        <tr><td>Specificity</td><td>81.25%</td></tr>
+        <tr><td>F1</td><td>81.63%</td></tr>
+        <tr><td>F2</td><td>84.75%</td></tr>
+        <tr><td>ROC-AUC</td><td>92.26%</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Limitations</h2>
+      <ul class="plain" style="font-size:.93rem">
+        <li><b>Site/acquisition shift:</b> cross-site evaluation showed large performance degradation (F2 0.63 / 0.10).</li>
+        <li><b>Small dataset:</b> 217 usable subjects; 55-subject test set with wide confidence intervals.</li>
+        <li><b>India/Italy differences:</b> capture conditions and anemia prevalence differ by site.</li>
+        <li><b>ROI limitations:</b> training used provided manual masks; website uses your crop.</li>
+        <li><b>No external validation;</b> the frozen test set is reporting-only.</li>
+        <li><b>Research prototype</b> — laboratory Hb testing remains necessary.</li>
+      </ul>
+      <h2 style="margin-top:1.2rem">Privacy</h2>
+      <p class="note">Images are processed in memory only and discarded after prediction. Nothing is stored, logged, or shared.</p>
+    </div>
+  </div>
+</main>
+
+<footer>EYES-DEFY research prototype · frozen model V3/V4 · threshold 0.15 · This service does not provide medical advice.</footer>
+
+<script>
+const drop = document.getElementById('drop'), fi = document.getElementById('fileInput'),
+      btn = document.getElementById('analyzeBtn'), cv = document.getElementById('previewCanvas'),
+      wrap = document.getElementById('previewWrap'), res = document.getElementById('result'),
+      errBox = document.getElementById('errorBox');
+let img = null, sel = null, dragging = false, sx=0, sy=0, busy = false;
+const spin = document.getElementById('spin'), btnTxt = document.getElementById('btnTxt');
+
+function setBtn(text, working){
+  btnTxt.textContent = text;
+  spin.classList.toggle('hidden', !working);
+  btn.disabled = working || !img;
+  busy = working;
+}
+
+drop.onclick = () => { if(!busy) fi.click(); };
+drop.ondragover = e => {e.preventDefault(); drop.classList.add('drag');};
+drop.ondragleave = () => drop.classList.remove('drag');
+drop.ondrop = e => {e.preventDefault(); drop.classList.remove('drag'); if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);};
+fi.onchange = () => fi.files[0] && loadFile(fi.files[0]);
+
+function loadFile(f){
+  errBox.classList.add('hidden'); res.classList.add('hidden');
+  if(!/^image\/(png|jpeg)$/.test(f.type)){ showErr('Unsupported file type. Please upload a PNG or JPEG image.'); return; }
+  if(f.size > 15*1024*1024){ showErr('The image is too large (max 15 MB).'); return; }
+  const url = URL.createObjectURL(f);
+  const im = new Image();
+  im.onload = () => {
+    img = im; sel = null;
+    const maxW = 720, s = Math.min(1, maxW/im.naturalWidth);
+    cv.width = im.naturalWidth*s; cv.height = im.naturalHeight*s;
+    draw();
+    wrap.style.display = 'flex';
+    setBtn('Analyze image', false);
+    URL.revokeObjectURL(url);
+  };
+  im.onerror = () => showErr('The file could not be read as an image.');
+  im.src = url;
+}
+
+function draw(){
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  if(sel){
+    ctx.save(); ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.setLineDash([6,4]);
+    ctx.strokeRect(sel.x0, sel.y0, sel.x1-sel.x0, sel.y1-sel.y0);
+    ctx.fillStyle='rgba(34,211,238,0.12)'; ctx.fillRect(sel.x0, sel.y0, sel.x1-sel.x0, sel.y1-sel.y0);
+    ctx.restore();
+  }
+}
+function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*cv.width/r.width,y:(t.clientY-r.top)*cv.height/r.height};}
+cv.onmousedown = e=>{if(e.button!==0)return;dragging=true;const p=pos(e);sx=p.x;sy=p.y;};
+cv.onmousemove = e=>{if(!dragging)return;const p=pos(e);sel={x0:Math.min(sx,p.x),y0:Math.min(sy,p.y),x1:Math.max(sx,p.x),y1:Math.max(sy,p.y)};draw();};
+window.addEventListener('mouseup', ()=>dragging=false);
+cv.ontouchstart = e=>{dragging=true;const p=pos(e);sx=p.x;sy=p.y;};
+cv.ontouchmove = e=>{if(!dragging)return;e.preventDefault();const p=pos(e);sel={x0:Math.min(sx,p.x),y0:Math.min(sy,p.y),x1:Math.max(sx,p.x),y1:Math.max(sy,p.y)};draw();};
+window.addEventListener('touchend', ()=>dragging=false);
+
+// Crop the ROI (or the whole image) at source resolution and encode as PNG.
+// `sel` is in preview-canvas pixels, so scale it back to image pixels.
+const MAX_SIDE = 1600;
+function buildBlob(){
+  const c = document.createElement('canvas');
+  if(sel && (sel.x1-sel.x0) > 8 && (sel.y1-sel.y0) > 8){
+    const k = img.naturalWidth / cv.width;
+    const sx = sel.x0*k, sy = sel.y0*k,
+          sw = (sel.x1-sel.x0)*k, sh = (sel.y1-sel.y0)*k;
+    c.width = Math.max(1, Math.round(sw)); c.height = Math.max(1, Math.round(sh));
+    c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  } else {
+    const s = Math.min(1, MAX_SIDE/Math.max(img.naturalWidth, img.naturalHeight));
+    c.width = Math.max(1, Math.round(img.naturalWidth*s));
+    c.height = Math.max(1, Math.round(img.naturalHeight*s));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  }
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+
+btn.onclick = async () => {
+  if(!img || busy) return;
+  errBox.classList.add('hidden'); res.classList.add('hidden');
+  setBtn('Analyzing…', true);
+  const ctrl = new AbortController();
+  // free-tier hosts sleep; tell the user instead of spinning forever
+  const slow = setTimeout(()=>{ btnTxt.textContent = 'Waking the analysis service — this can take up to a minute…'; }, 8000);
+  const timeout = setTimeout(()=>ctrl.abort(), 120000);
+  try{
+    const blob = await buildBlob();
+    const fd = new FormData(); fd.append('file', blob, 'crop.png');
+    const API_BASE = window.__HEMOVISION_API__ || '';
+    const resp = await fetch(API_BASE + '/api/v1/predict',{method:'POST',body:fd,signal:ctrl.signal});
+    const j = await resp.json().catch(()=>null);
+    if(!resp.ok){
+      showErr((j && (j.detail || j.error)) || 'The request failed ('+resp.status+').');
+      return;
+    }
+    if(!j){ showErr('The analysis service returned an unexpected response.'); return; }
+    render(j);
+  }catch(e){
+    showErr(e && e.name === 'AbortError'
+      ? 'The analysis service took too long to respond — it may be starting up. Please try again in a minute.'
+      : 'Could not reach the analysis service. Please check your connection and try again.');
+  }finally{
+    clearTimeout(slow); clearTimeout(timeout);
+    setBtn('Analyze another image', false);
+  }
+};
+
+function render(j){
+  const v=document.getElementById('verdict');
+  const pos = j.prediction==='anemia_screening_positive';
+  v.textContent = j.headline; v.className = 'verdict '+(pos?'v-pos':'v-neg');
+  document.getElementById('scoreNum').textContent = j.probability.toFixed(2);
+  if(typeof j.threshold === 'number') document.getElementById('thrNum').textContent = j.threshold.toFixed(2);
+  document.getElementById('qcNum').textContent = j.quality.score.toFixed(2);
+  document.getElementById('probNote').textContent = j.probability_note;
+  const ul=document.getElementById('qcList'); ul.innerHTML='';
+  j.quality.checks.forEach(c=>{const li=document.createElement('li');
+    li.innerHTML = (c.ok?'<span class="qc-ok">✓</span> ':'<span class="qc-warn">⚠</span> ')+c.check+(c.ok?'':' — '+c.detail); ul.appendChild(li);});
+  if(j.quality.warnings.length){const li=document.createElement('li');li.className='qc-warn';
+    li.textContent='Quality warning: consider recapturing the image for a more reliable research result.';ul.appendChild(li);}
+  document.getElementById('explanation').textContent = j.explanation;
+  document.getElementById('disclaimer').textContent = j.disclaimer;
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth'});
+}
+function showErr(m){errBox.textContent=m;errBox.classList.remove('hidden');errBox.scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>

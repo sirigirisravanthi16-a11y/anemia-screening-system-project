@@ -1,0 +1,59 @@
+{
+  "generated_utc": "2026-09-22T10:54:59.551199+00:00",
+  "scope": "web inference system (api/, inference/, frontend/, tests/)",
+  "static_scan": {
+    "files_scanned": "?",
+    "findings": [],
+    "blocking": []
+  },
+  "web_checks": [
+    {
+      "check": "upload extension/MIME validation",
+      "pass": true
+    },
+    {
+      "check": "upload size cap (15 MB)",
+      "pass": true
+    },
+    {
+      "check": "rate limiting on predict endpoint",
+      "pass": true
+    },
+    {
+      "check": "CORS configurable via env (ALLOWED_ORIGINS)",
+      "pass": true
+    },
+    {
+      "check": "no shell=True / os.system in web code",
+      "pass": true
+    },
+    {
+      "check": "no eval/exec in web code",
+      "pass": true
+    },
+    {
+      "check": "in-memory processing (no upload writes)",
+      "pass": true
+    },
+    {
+      "check": "decompression bomb protection (pixel cap)",
+      "pass": true
+    },
+    {
+      "check": "decode fully in memory (imdecode, no temp files)",
+      "pass": true
+    },
+    {
+      "check": "user-safe error messages (ValueError path)",
+      "pass": true
+    },
+    {
+      "check": "no API keys/secrets in frontend",
+      "pass": true
+    }
+  ],
+  "n_checks": 11,
+  "n_passed": 11,
+  "blocking": [],
+  "verdict": "PASS"
+}

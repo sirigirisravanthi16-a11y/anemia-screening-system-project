@@ -1,0 +1,5 @@
+Version,Experiment,Model,Feature_group,ROI,Preprocessing,Threshold,CV_accuracy,CV_sensitivity,CV_specificity,CV_F1,CV_F2,CV_ROC_AUC,Test_accuracy,Test_sensitivity,Test_specificity,Test_F1,Test_F2,Test_ROC_AUC,N_test
+V1,LR baseline (V1 sweep),LogisticRegression,V1 20 MI feats,palpebral,clahe,0.25,,,,,0.932,,0.7818,1.0,0.625,0.7797,0.9055,0.8927,55
+V2,staged search winner,HistGradientBoosting,V2 324 handcrafted,palpebral/full,clahe23,0.15,0.8765,0.9706,0.8085,0.8684,0.927,0.8914,0.8364,0.8696,0.8125,0.8163,0.8475,0.9226,55
+V3,quality/spatial ablation (selected baseline),HistGradientBoosting,"G0 324 (45 tested, not selected)",palpebral/full,clahe23,0.15,0.8765,0.9706,0.8085,0.8684,0.927,0.8914,0.8364,0.8696,0.8125,0.8163,0.8475,0.9226,55
+V4,acquisition robustness + QC (baseline retained),HistGradientBoosting,G0 324 + QC wrapper (research),palpebral/full,clahe23,0.15,0.8765,0.9706,0.8085,0.8684,0.927,0.8914,"0.8364 (official, from frozen V2/V3 eval)",0.8696,0.8125,0.8163,0.8475,0.9226,55

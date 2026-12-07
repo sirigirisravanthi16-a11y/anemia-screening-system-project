@@ -1,0 +1,11 @@
+[1] locked config -> G:\t2\results\V2_LOCKED_CONFIG.json
+    config sha256: d57888119d00c526 ...
+[2] integrity -> results/final_test_integrity.json | overlap: 0 | cross-split duplicates: 0
+[3] fitted on dev (n=162, anemic=68) -> results/final_v2_model.joblib | 324 features
+[4] ONE-SHOT TEST: acc=0.8364 (46/55) F2=0.8475 recall=0.8696 spec=0.8125 AUC=0.9226 | TP=20 TN=26 FP=6 FN=3
+[5] ACCURACY TARGET: NOT ACHIEVED - 46/55 = 83.64%
+[6] Wilson 95% CI: acc=[0.7174, 0.9114] sens=[0.6787, 0.9546] spec=[0.6469, 0.9111]
+[7] confusion matrix -> results/final_v2_confusion_matrix.png
+[8] errors: 9/55 -> results/final_test_errors.csv (post-hoc only; model NOT modified)
+[9] V1_V2_COMPARISON.csv written
+[11] reproducibility scaffold written; run src/v2_repro_check.py

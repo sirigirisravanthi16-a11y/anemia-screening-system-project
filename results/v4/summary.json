@@ -1,0 +1,41 @@
+{
+  "site": [
+    {
+      "stratum": "low",
+      "n": 54,
+      "anemic": 28,
+      "accuracy": 0.7407,
+      "sensitivity": 1.0,
+      "specificity": 0.4615,
+      "f2": 0.9091,
+      "roc_auc": 0.7184
+    },
+    {
+      "stratum": "medium",
+      "n": 54,
+      "anemic": 25,
+      "accuracy": 0.9259,
+      "sensitivity": 0.96,
+      "specificity": 0.8966,
+      "f2": 0.9449,
+      "roc_auc": 0.9021
+    }
+  ],
+  "best_qc_model": "ExtraTrees",
+  "pooled_oof": {
+    "n": 162,
+    "n_anemic": 68,
+    "accuracy": 0.8765,
+    "balanced_accuracy": 0.8895,
+    "precision": 0.7857,
+    "sensitivity": 0.9706,
+    "specificity": 0.8085,
+    "f1": 0.8684,
+    "f2": 0.927,
+    "roc_auc": 0.8914,
+    "tp": 66,
+    "fp": 18,
+    "fn": 2,
+    "tn": 76
+  }
+}

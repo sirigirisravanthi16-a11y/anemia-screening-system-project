@@ -1,0 +1,26 @@
+audit_item,value
+total_files,865
+total_images,862
+original_images_jpg,218
+roi_mask_png,644
+total_subjects,218
+india_subjects,95
+italy_subjects,123
+metadata_rows,218
+missing_hb,1
+usable_subjects,217
+anemic_label1,91
+non_anemic_label0,126
+duplicate_files_exact,2
+duplicate_files_excluded_from_pipeline,2
+unreadable_images,0
+unmatched_images,0
+unmatched_metadata_rows,0
+missing_roi_palpebral,0
+missing_roi_forniceal,6
+missing_roi_combined,6
+inconsistent_patient_ids_resolved,0
+italy_comma_decimal_hb_parsed,15
+india_annotated_sex_specific_thresholds,"WHO: Hb<12 F, Hb<13 M"
+anemic_india,68
+anemic_italy,23

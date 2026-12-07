@@ -1,0 +1,25 @@
+{
+  "model": "HistGB",
+  "roi": "palpebral",
+  "mask_variant": "full",
+  "preprocessing": "clahe23",
+  "selector": "none",
+  "k": 0,
+  "smote": false,
+  "threshold": 0.15,
+  "params": {
+    "lr": 0.1,
+    "md": null,
+    "mln": 15
+  },
+  "cv_metrics": {
+    "cv_accuracy": 0.8765432098765432,
+    "cv_balanced_accuracy": 0.889549436795995,
+    "cv_precision": 0.7857142857142857,
+    "cv_recall": 0.9705882352941176,
+    "cv_specificity": 0.8085106382978723,
+    "cv_f1": 0.868421052631579,
+    "cv_f2": 0.9269662921348316,
+    "cv_roc_auc": 0.8914267834793492
+  }
+}

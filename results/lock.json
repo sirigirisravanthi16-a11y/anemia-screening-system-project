@@ -1,0 +1,14 @@
+{
+  "roi": "palpebral",
+  "preprocess": "clahe",
+  "experiment": "H_all",
+  "model": "LogisticRegression",
+  "k_features": "20",
+  "params": "{\"clf__C\": 1}",
+  "cv_F2_mean": 0.9319822871192734,
+  "cv_F2_std": 0.0296716270677891,
+  "cv_F1_mean": 0.8481850765721735,
+  "cv_acc_mean": 0.8456439393939394,
+  "n_train": 162,
+  "n_test": 55
+}

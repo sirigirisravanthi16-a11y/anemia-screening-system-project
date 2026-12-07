@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: hemovision-ml-api
+    runtime: docker
+    repo: https://github.com/harsha-vardhan-2006/HemoVision-ML.git
+    branch: main
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: "*"

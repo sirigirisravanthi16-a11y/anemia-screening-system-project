@@ -1,0 +1,30 @@
+dev subjects: 162 | base feats: 324 | v3 feats: 45
+288 configs, 288 to run
+
+=== dev-OOF top 12 by F2 ===
+experiment        model    selector  k  threshold   oof_f2  oof_recall  oof_specificity  oof_roc_auc
+         A       HistGB        none  0       0.15 0.926966    0.970588         0.808511     0.891427
+         F RandomForest mutual_info 30       0.20 0.922865    0.985294         0.744681     0.907384
+         F RandomForest        none  0       0.25 0.922865    0.985294         0.744681     0.894556
+         C RandomForest        none  0       0.25 0.922865    0.985294         0.744681     0.894556
+         C RandomForest mutual_info 30       0.20 0.922865    0.985294         0.744681     0.907384
+         E RandomForest mutual_info 30       0.20 0.922865    0.985294         0.744681     0.907384
+         E RandomForest        none  0       0.25 0.922865    0.985294         0.744681     0.894556
+         B RandomForest        none  0       0.25 0.922865    0.985294         0.744681     0.894556
+         B RandomForest mutual_info 30       0.20 0.922865    0.985294         0.744681     0.907384
+         D RandomForest        none  0       0.25 0.922865    0.985294         0.744681     0.894556
+         D RandomForest mutual_info 30       0.20 0.922865    0.985294         0.744681     0.907384
+         A      XGBoost mutual_info 60       0.15 0.916667    0.970588         0.765957     0.881414
+
+screening-sane configs (recall>=0.85, spec>=0.7): 244
+experiment        model                                              params    selector  k  threshold   oof_f2  oof_recall  oof_specificity  oof_accuracy
+         A       HistGB                  {"lr": 0.1, "md": null, "mln": 15}        none  0       0.15 0.926966    0.970588         0.808511      0.876543
+         C RandomForest {"cw": "balanced", "md": null, "mf": 0.5, "msl": 3}        none  0       0.25 0.922865    0.985294         0.744681      0.845679
+         B RandomForest {"cw": "balanced", "md": null, "mf": 0.5, "msl": 3}        none  0       0.25 0.922865    0.985294         0.744681      0.845679
+         B RandomForest {"cw": "balanced", "md": null, "mf": 0.5, "msl": 3} mutual_info 30       0.20 0.922865    0.985294         0.744681      0.845679
+         C RandomForest {"cw": "balanced", "md": null, "mf": 0.5, "msl": 3} mutual_info 30       0.20 0.922865    0.985294         0.744681      0.845679
+         E RandomForest {"cw": "balanced", "md": null, "mf": 0.5, "msl": 3}        none  0       0.25 0.922865    0.985294         0.744681      0.845679
+         F RandomForest {"cw": "balanced", "md": null, "mf": 0.5, "msl": 3} mutual_info 30       0.20 0.922865    0.985294         0.744681      0.845679
+         F RandomForest {"cw": "balanced", "md": null, "mf": 0.5, "msl": 3}        none  0       0.25 0.922865    0.985294         0.744681      0.845679
+
+failed configs: 0

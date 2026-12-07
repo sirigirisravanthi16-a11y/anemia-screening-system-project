@@ -1,0 +1,4 @@
+stratum,n,anemic,accuracy,sensitivity,specificity,f2,roc_auc
+low,54,28,0.7407,1.0,0.4615,0.9091,0.7184
+medium,54,25,0.9259,0.96,0.8966,0.9449,0.9021
+high,54,15,0.963,0.9333,0.9744,0.9333,0.9419

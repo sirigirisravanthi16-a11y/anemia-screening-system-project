@@ -1,0 +1,51 @@
+{
+  "lock": {
+    "roi": "palpebral",
+    "preprocess": "clahe",
+    "experiment": "H_all",
+    "model": "LogisticRegression",
+    "k_features": "20",
+    "params": "{\"clf__C\": 1}",
+    "cv_F2_mean": 0.9319822871192734,
+    "cv_F2_std": 0.0296716270677891,
+    "cv_F1_mean": 0.8481850765721735,
+    "cv_acc_mean": 0.8456439393939394,
+    "n_train": 162,
+    "n_test": 55
+  },
+  "split": {
+    "seed": 42,
+    "test_size": 0.25,
+    "n_train": 162,
+    "n_test": 55,
+    "stratify": "country_x_label"
+  },
+  "cv": {
+    "folds": 5,
+    "cv_F2_mean": 0.9319822871192734,
+    "cv_F2_std": 0.0296716270677891,
+    "cv_F1_mean": 0.8481850765721735,
+    "cv_acc_mean": 0.8456439393939394
+  },
+  "test": {
+    "F2": 0.905511811023622,
+    "F1": 0.7931034482758621,
+    "accuracy": 0.7818181818181819,
+    "balanced_accuracy": 0.8125,
+    "precision": 0.6571428571428571,
+    "recall": 1.0,
+    "specificity": 0.625,
+    "roc_auc": 0.8926630434782609,
+    "tn": 20,
+    "fp": 12,
+    "fn": 0,
+    "tp": 23,
+    "threshold": 0.25,
+    "n_test": 55,
+    "n_test_anemic": 23,
+    "accuracy_ci95": [
+      0.6563,
+      0.8705
+    ]
+  }
+}

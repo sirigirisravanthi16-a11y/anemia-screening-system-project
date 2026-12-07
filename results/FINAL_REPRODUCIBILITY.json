@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-09-22T09:25:58+00:00",
+  "method": "final_model.joblib reloaded in a fresh process; pooled dev OOF recomputed twice (determinism) and compared with the frozen dev-CV metrics; locked test set NOT re-evaluated",
+  "deterministic_rerun": true,
+  "reproducibility": "PASS",
+  "differences": {},
+  "reproduced_metrics": {
+    "oof_accuracy": 0.876543,
+    "oof_balanced_accuracy": 0.889549,
+    "oof_precision": 0.785714,
+    "oof_recall": 0.970588,
+    "oof_f1": 0.868421,
+    "oof_f2": 0.926966,
+    "oof_roc_auc": 0.891427
+  },
+  "threshold": 0.15,
+  "n_features": 324
+}

@@ -1,0 +1,41 @@
+{
+  "audited_at_utc": "2026-09-22T10:54:59+00:00",
+  "scope": "all project *.py files (src/, archive extraction skipped)",
+  "n_files_scanned": 49,
+  "checks": [
+    "hardcoded secrets",
+    "api keys",
+    "credentials",
+    "unsafe pickle loading",
+    "arbitrary code execution",
+    "path traversal",
+    "unrestricted file access",
+    "unsafe subprocess calls"
+  ],
+  "blocking_findings": [],
+  "informational_findings": [
+    {
+      "file": "src/build_metadata.py",
+      "line": 12,
+      "rule": "dynamic_import",
+      "severity": "INFO",
+      "snippet": "rt pandas as pd  sys.path.insert(0, str(__import__(\"pathlib\").Path(__file__).resolve().pare"
+    },
+    {
+      "file": "src/web_security_audit.py",
+      "line": 63,
+      "rule": "eval_call",
+      "severity": "INFO",
+      "snippet": "\"pass\": not any(t in api_src for t in (\"eval(\", \"exec(\"))})     web_checks.append({  "
+    },
+    {
+      "file": "src/web_security_audit.py",
+      "line": 63,
+      "rule": "exec_call",
+      "severity": "INFO",
+      "snippet": "ot any(t in api_src for t in (\"eval(\", \"exec(\"))})     web_checks.append({         \"c"
+    }
+  ],
+  "verdict": "PASS",
+  "notes": "joblib.load is used only on artifacts written by this project itself (final_v2_model.joblib); no network code; no secrets in repo; input() not used for code execution"
+}

@@ -1,0 +1,35 @@
+{
+  "model_name": "HistGradientBoosting",
+  "model_version": "V3/V4 frozen",
+  "model_status": "frozen_research_model",
+  "research_status": "research screening prototype \u2014 NOT a diagnostic system and NOT a medical device",
+  "feature_count": 324,
+  "feature_schema_hash": "93419d483264fec9ce3ad64efdf82c89141a095e6f595c5bba86f15dc5e647f2",
+  "model_sha256": "2d4153aa9c8342a4a0ee60980ac63900314e0b83fb9eee72cbfbca6d4934740c",
+  "model_artifact": "results/final_model.joblib",
+  "preprocessing_version": "clahe23 (v2_extract_features.apply_preprocess)",
+  "roi_version": "palpebral conjunctival ROI; training alpha mask or user-confirmed crop (full-mask convention)",
+  "threshold": 0.15,
+  "model_params": {
+    "lr": 0.1,
+    "md": null,
+    "mln": 15
+  },
+  "training_commit": "337d0a7 (research closure commit)",
+  "training_dataset": "EYES-DEFY-ANEMIA, 217 usable subjects; dev 162 / locked test 55 (reporting-only)",
+  "training_seed": 42,
+  "official_locked_test_metrics": {
+    "n_subjects": 55,
+    "accuracy": 0.8364,
+    "sensitivity": 0.8696,
+    "specificity": 0.8125,
+    "f1": 0.8163,
+    "f2": 0.8475,
+    "roc_auc": 0.9226,
+    "tp": 20,
+    "tn": 26,
+    "fp": 6,
+    "fn": 3
+  },
+  "generated_utc": "2026-09-22T10:32:18.086685+00:00"
+}

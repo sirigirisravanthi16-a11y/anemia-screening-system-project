@@ -1,0 +1,23 @@
+{
+  "checked_at_utc": "2026-09-22T08:01:02+00:00",
+  "method": "final_v2_model.joblib loaded in a fresh Python process; inference rerun on the same 55 test subjects",
+  "reproducibility": "PASS",
+  "differences": {},
+  "reproduced_metrics": {
+    "accuracy": 0.836364,
+    "balanced_accuracy": 0.841033,
+    "precision": 0.769231,
+    "recall_sensitivity": 0.869565,
+    "specificity": 0.8125,
+    "f1": 0.816327,
+    "f2": 0.847458,
+    "roc_auc": 0.922554,
+    "confusion_matrix": {
+      "tp": 20,
+      "fp": 6,
+      "fn": 3,
+      "tn": 26
+    },
+    "correct": 46
+  }
+}

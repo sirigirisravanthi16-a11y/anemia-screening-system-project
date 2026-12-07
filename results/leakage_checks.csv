@@ -1,0 +1,10 @@
+check,status,detail
+no Hb/sex/country/age columns in feature matrices,PASS,all 92 features per ROI are image-derived only
+train/test patient disjoint,PASS,0 overlapping patient_ids
+split deterministic under fixed seed,PASS,"seed=42, test_size=0.25, stratify=country_x_label"
+one feature row per patient (patient-level integrity),PASS,max rows/patient = 1
+raw dataset readable & untouched (spot check),PASS,865 files present (expected 865); writes to data/raw are never performed
+feature selection inside CV only (protocol),PASS,SelectKBest(MI) is a pipeline step fitted on training folds; lock chosen by CV F2 only
+threshold chosen on train/OOF only (protocol),PASS,locked threshold = 0.25
+no SMOTE/oversampling applied (protocol),PASS,class imbalance handled with class_weight='balanced' inside models (training folds only)
+no deep learning components (scope),PASS,classical models only: SVM/RF/XGB/DT/KNN/LR/NB; segmentation = provided manual ROI masks

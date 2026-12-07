@@ -1,0 +1,10 @@
+limitation,impact
+single small dataset (217 usable subjects; 55-subject test set),limits generalization evidence
+"wide Wilson CIs (accuracy 95% CI [71.7%, 91.1%])",point estimates imprecise
+site/country imbalance (dev: 71 India vs 91 Italy) and prevalence imbalance,site-held-out performance collapses (F2 0.63 / 0.10)
+"acquisition/site differences (brightness, clipping, mask style)",features may act as site proxies
+one missing-Hb subject excluded (italy_093),minor cohort reduction
+no external validation dataset available,generalization unverified beyond this dataset
+single ROI viewpoint ablated in depth (palpebral/full/clahe23),other viewpoints unexplored at V3/V4 depth
+quality variables partially site-confounded,"QC scores may encode site, not just quality"
+test set now reporting-only; no further tuning possible,future work needs new data

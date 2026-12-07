@@ -1,0 +1,2 @@
+model,threshold,test_accuracy,test_accuracy_wilson95,test_sensitivity,test_sensitivity_wilson95,test_specificity,test_specificity_wilson95,test_f1,test_f2,test_roc_auc,tp,tn,fp,fn,n
+HistGB (V2/V3/V4-final),0.15,0.8364 (46/55),"[0.7174, 0.9114]",0.8696,"[0.6787, 0.9546]",0.8125,"[0.6469, 0.9111]",0.8163,0.8475,0.9226,20,26,6,3,55

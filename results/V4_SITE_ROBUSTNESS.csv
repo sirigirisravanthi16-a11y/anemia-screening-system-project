@@ -1,0 +1,5 @@
+experiment,train_site,eval_site,n_train,n_eval,eval_anemic,threshold,n,n_anemic,accuracy,balanced_accuracy,precision,sensitivity,specificity,f1,f2,roc_auc,tp,fp,fn,tn
+train_India_eval_Italy,India,Italy,71,91,17,0.15,91,17,0.5055,0.6733,0.2667,0.9412,0.4054,0.4156,0.625,0.8863,16,44,1,30
+train_Italy_eval_India,Italy,India,91,71,51,0.15,71,51,0.338,0.5392,1.0,0.0784,1.0,0.1455,0.0962,0.5824,4,0,47,20
+within_India_oof_reference,India,India,71,71,51,0.15,71,51,0.831,0.7,0.8095,1.0,0.4,0.8947,0.9551,0.6853,51,12,0,8
+within_Italy_oof_reference,Italy,Italy,91,91,17,0.15,91,17,0.9121,0.9006,0.7143,0.8824,0.9189,0.7895,0.8427,0.8998,15,6,2,68

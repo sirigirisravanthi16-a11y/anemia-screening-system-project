@@ -1,0 +1,3 @@
+version,model,roi,preprocessing,metric_scope,accuracy,f2,recall,specificity,roc_auc,threshold,note
+V1,LogisticRegression,palpebral,CLAHE,"final test (n=55), recorded values",0.7818,0.9055,1.0,0.625,0.8927,0.25,"recorded V1 test metrics; accuracy is 78.18%, NOT the 90.55% F2"
+V2,HistGB,palpebral,clahe23,"final test (n=55), one-shot locked evaluation",0.8364,0.8475,0.8696,0.8125,0.9226,0.15,"accuracy 46/55=83.64%; V2 dev-CV F2=0.927 is cross-validation, not test accuracy"

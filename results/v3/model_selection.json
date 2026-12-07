@@ -1,0 +1,110 @@
+{
+  "selected_at_utc": "2026-09-22T08:53:43+00:00",
+  "rule": {
+    "rule": "OOF recall >= 0.85 AND OOF specificity >= 0.70 -> max OOF F2; ties -> max OOF balanced accuracy -> min n_new_features",
+    "recall_floor": 0.85,
+    "specificity_floor": 0.7,
+    "n_valid_configs": 288,
+    "n_sane_configs": 244,
+    "candidates_considered": 244,
+    "note": "applied to DEVELOPMENT OOF metrics only; the locked test set was not read during selection"
+  },
+  "per_experiment_best": [
+    {
+      "experiment": "A",
+      "model": "HistGB",
+      "params": "{\"lr\": 0.1, \"md\": null, \"mln\": 15}",
+      "selector": "none",
+      "k": 0,
+      "threshold": 0.15,
+      "oof_f2": 0.9269662921348316,
+      "oof_recall": 0.9705882352941176,
+      "oof_specificity": 0.8085106382978723,
+      "oof_roc_auc": 0.8914267834793492,
+      "oof_accuracy": 0.8765432098765432
+    },
+    {
+      "experiment": "F",
+      "model": "RandomForest",
+      "params": "{\"cw\": \"balanced\", \"md\": null, \"mf\": 0.5, \"msl\": 3}",
+      "selector": "mutual_info",
+      "k": 30,
+      "threshold": 0.2,
+      "oof_f2": 0.9228650137741048,
+      "oof_recall": 0.9852941176470588,
+      "oof_specificity": 0.7446808510638298,
+      "oof_roc_auc": 0.90738423028786,
+      "oof_accuracy": 0.845679012345679
+    },
+    {
+      "experiment": "C",
+      "model": "RandomForest",
+      "params": "{\"cw\": \"balanced\", \"md\": null, \"mf\": 0.5, \"msl\": 3}",
+      "selector": "none",
+      "k": 0,
+      "threshold": 0.25,
+      "oof_f2": 0.9228650137741048,
+      "oof_recall": 0.9852941176470588,
+      "oof_specificity": 0.7446808510638298,
+      "oof_roc_auc": 0.894555694618273,
+      "oof_accuracy": 0.845679012345679
+    },
+    {
+      "experiment": "E",
+      "model": "RandomForest",
+      "params": "{\"cw\": \"balanced\", \"md\": null, \"mf\": 0.5, \"msl\": 3}",
+      "selector": "mutual_info",
+      "k": 30,
+      "threshold": 0.2,
+      "oof_f2": 0.9228650137741048,
+      "oof_recall": 0.9852941176470588,
+      "oof_specificity": 0.7446808510638298,
+      "oof_roc_auc": 0.90738423028786,
+      "oof_accuracy": 0.845679012345679
+    },
+    {
+      "experiment": "B",
+      "model": "RandomForest",
+      "params": "{\"cw\": \"balanced\", \"md\": null, \"mf\": 0.5, \"msl\": 3}",
+      "selector": "none",
+      "k": 0,
+      "threshold": 0.25,
+      "oof_f2": 0.9228650137741048,
+      "oof_recall": 0.9852941176470588,
+      "oof_specificity": 0.7446808510638298,
+      "oof_roc_auc": 0.894555694618273,
+      "oof_accuracy": 0.845679012345679
+    },
+    {
+      "experiment": "D",
+      "model": "RandomForest",
+      "params": "{\"cw\": \"balanced\", \"md\": null, \"mf\": 0.5, \"msl\": 3}",
+      "selector": "none",
+      "k": 0,
+      "threshold": 0.25,
+      "oof_f2": 0.9228650137741048,
+      "oof_recall": 0.9852941176470588,
+      "oof_specificity": 0.7446808510638298,
+      "oof_roc_auc": 0.894555694618273,
+      "oof_accuracy": 0.845679012345679
+    }
+  ],
+  "selected": {
+    "experiment": "A",
+    "n_new_features": "0",
+    "model": "HistGB",
+    "params": "{\"lr\": 0.1, \"md\": null, \"mln\": 15}",
+    "selector": "none",
+    "k": "0",
+    "threshold": 0.15,
+    "oof_accuracy": 0.8765432098765432,
+    "oof_recall": 0.9705882352941176,
+    "oof_specificity": 0.8085106382978723,
+    "oof_f2": 0.9269662921348316,
+    "oof_roc_auc": 0.8914267834793492
+  },
+  "baseline_A_oof_f2": 0.926966,
+  "quality_features_improved_dev_cv": false,
+  "interpretation": "no augmented feature group improved pooled dev-OOF F2 over the V2-equivalent baseline under the pre-declared rule",
+  "threshold_sensitivity_file": "results/v3/threshold_sensitivity.csv"
+}

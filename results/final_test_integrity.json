@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-09-22T08:00:57+00:00",
+  "train_subject_count": 162,
+  "development_subject_count": 162,
+  "test_subject_count": 55,
+  "overlap_count": 0,
+  "overlap_subjects": [],
+  "exact_duplicate_pairs_all_dataset": 0,
+  "perceptual_duplicate_pairs_all_dataset": 0,
+  "cross_split_duplicate_pairs": 0,
+  "duplicate_count": 0,
+  "configuration_locked_before_test": true,
+  "test_used_for_tuning": false,
+  "test_not_used_for": [
+    "feature selection",
+    "preprocessing selection",
+    "hyperparameter selection",
+    "threshold selection",
+    "model selection",
+    "ensemble selection"
+  ],
+  "labels_in_model_features": false,
+  "leakage_guards": "feature loader asserts no hb/label/sex/age/country columns; scaler/selector fitted inside folds only; threshold from dev OOF only",
+  "duplicate_evidence": {
+    "source": "results/data_integrity/duplicate_report.csv",
+    "all_dataset_exact_pairs": 0,
+    "all_dataset_perceptual_pairs": 0,
+    "cross_split_pairs": 0,
+    "note": "pixel-SHA256 exact + ahash/dhash perceptual (<=8/256 Hamming), audited over all 218 subjects pre-split"
+  }
+}

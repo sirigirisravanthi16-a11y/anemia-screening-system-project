@@ -1,0 +1,94 @@
+{
+  "project_name": "ML-only anemia screening from EYES-DEFY conjunctival images (V1-V4)",
+  "generated_at_utc": "2026-09-22T09:52:02+00:00",
+  "dataset": {
+    "name": "EYES-DEFY-ANEMIA",
+    "doi": "10.21227/t5s2-4j73",
+    "version": "IEEE DataPort 2022-01-31 release",
+    "usable_subjects": 217,
+    "excluded": "italy_093 (no Hb)"
+  },
+  "cohorts": {
+    "development": 162,
+    "locked_test": 55,
+    "dev_anemic": 68,
+    "test_anemic": 23
+  },
+  "final_model": {
+    "artifact": "results/final_model.joblib",
+    "config": "results/FINAL_MODEL_CONFIG.json",
+    "model": "HistGradientBoostingClassifier",
+    "params": {
+      "lr": 0.1,
+      "md": null,
+      "mln": 15
+    },
+    "n_features": 324,
+    "roi": "palpebral",
+    "mask": "full",
+    "preprocessing": "clahe23",
+    "threshold": 0.15,
+    "seed": 42,
+    "qc_wrapper": "research reject-option (ExtraTrees QC score, AUC 0.755); reports status, no silent rejection"
+  },
+  "official_test_metrics": {
+    "n": 55,
+    "accuracy": 0.8364,
+    "accuracy_ci95": [
+      0.7174,
+      0.9114
+    ],
+    "sensitivity": 0.8696,
+    "sensitivity_ci95": [
+      0.6787,
+      0.9546
+    ],
+    "specificity": 0.8125,
+    "specificity_ci95": [
+      0.6469,
+      0.9111
+    ],
+    "f1": 0.8163,
+    "f2": 0.8475,
+    "roc_auc": 0.9226,
+    "tp": 20,
+    "tn": 26,
+    "fp": 6,
+    "fn": 3,
+    "source": "results/final_v2_test_results.json (frozen V2/V3 one-shot)"
+  },
+  "cv_metrics": {
+    "oof_accuracy": 0.8765,
+    "oof_sensitivity": 0.9706,
+    "oof_specificity": 0.8085,
+    "oof_f1": 0.8684,
+    "oof_f2": 0.927,
+    "oof_roc_auc": 0.8914
+  },
+  "v4_findings": {
+    "site_transfer": "collapses (India->Italy F2 0.625; Italy->India F2 0.096)",
+    "quality_predictability_auc": 0.755,
+    "reject_option": "accuracy among retained 0.877->0.923 at coverage 1.00->0.796 (dev OOF only)",
+    "decision": "A+B: baseline retained + research QC wrapper"
+  },
+  "external_validation": "not available",
+  "reproducibility": "PASS",
+  "security": "PASS",
+  "leakage": "PASS (17/17)",
+  "data_integrity": "PASS",
+  "paper": "complete (paper/MANUSCRIPT.md + ABSTRACT + CONTRIBUTIONS + 8 tables + 6 figures)",
+  "git_commit": "3de197f60efcd25d7ddfb42cd49be117075bc04d",
+  "git_branch": "master",
+  "environment": {
+    "python": "3.13.2",
+    "sklearn": "1.9.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.2",
+    "scipy": "1.18.0",
+    "xgboost": "3.4.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.11.2",
+    "opencv": "4.13.0",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

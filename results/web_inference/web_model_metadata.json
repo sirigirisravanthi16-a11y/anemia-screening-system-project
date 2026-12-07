@@ -1,0 +1,25 @@
+{
+  "model_name": "XGBoost",
+  "model_version": "V5 web-augmented",
+  "model_status": "web_research_model",
+  "feature_count": 324,
+  "threshold": 0.5,
+  "augmentations": [
+    "baseline",
+    "eroded",
+    "scale0.5",
+    "scale1.5",
+    "bright0.8",
+    "bright1.2",
+    "jpeg",
+    "wholeframe",
+    "tracemask"
+  ],
+  "dev_subjects": 162,
+  "test_subjects": 55,
+  "test_accuracy": 0.8545454545454545,
+  "test_sensitivity": 0.9130434782608695,
+  "test_specificity": 0.8125,
+  "test_roc_auc": 0.9293478260869565,
+  "generated_utc": "2026-12-03T14:59:56.700578+00:00"
+}

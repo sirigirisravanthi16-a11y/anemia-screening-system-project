@@ -1,0 +1,13 @@
+{
+  "model": "RandomForest",
+  "roi": "combined",
+  "preprocess": "raw",
+  "params": "{\"clf__n_estimators\": 300, \"clf__max_depth\": 12}",
+  "cv_MAE_mean": 1.1804463222452672,
+  "cv_MAE_std": 0.2637341208919228,
+  "test_MAE": 1.4034984232189882,
+  "test_RMSE": 1.9067294490538484,
+  "test_R2": 0.4052753802246176,
+  "n_test": 53,
+  "baseline_median_MAE": 2.0739622641509436
+}

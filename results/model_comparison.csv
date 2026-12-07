@@ -1,0 +1,169 @@
+roi,experiment,model,preprocess,k_features,params,cv_F2_mean,cv_F2_std,cv_F1_mean,cv_acc_mean
+combined,A_rgb,DecisionTree,clahe,35,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8823594645829097,0.0115275608902288,0.7787955299797406,0.7598790322580646
+combined,A_rgb,KNN,clahe,20,"{""clf__n_neighbors"": 11, ""clf__weights"": ""distance""}",0.9083731799573233,0.0310305627674317,0.8350875367345955,0.8298387096774194
+combined,A_rgb,LogisticRegression,clahe,35,"{""clf__C"": 0.1}",0.9138503721112416,0.0329338220030261,0.8405303030303031,0.841733870967742
+combined,A_rgb,NaiveBayes,raw,20,{},0.622535195907939,0.1771071670644104,0.6427574067217403,0.7276209677419355
+combined,A_rgb,RandomForest,clahe,20,"{""clf__n_estimators"": 300, ""clf__max_depth"": 12, ""clf__min_samples_leaf"": 3}",0.9036752136752136,0.0318418800551064,0.8395337995337997,0.8415322580645161
+combined,A_rgb,SVM,clahe,35,"{""clf__C"": 3, ""clf__gamma"": 0.01}",0.9160988601498868,0.028029765896114,0.8461013078504737,0.8477822580645162
+combined,A_rgb,XGBoost,clahe,20,"{""clf__n_estimators"": 150, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.1}",0.8976127082127467,0.0349258441094131,0.8422122129713898,0.8477822580645162
+combined,B_hsv,DecisionTree,clahe,35,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8770229770229768,0.0349684599435714,0.8169727047146402,0.8169354838709678
+combined,B_hsv,KNN,raw,20,"{""clf__n_neighbors"": 11, ""clf__weights"": ""uniform""}",0.9155456163465316,0.0463561353791687,0.8469281045751634,0.8423387096774194
+combined,B_hsv,LogisticRegression,clahe,all,"{""clf__C"": 10}",0.9145446169388992,0.0252807756434898,0.841014173998045,0.8419354838709678
+combined,B_hsv,NaiveBayes,raw,all,{},0.7745446950710109,0.1396883795192125,0.7628978864272982,0.7973790322580646
+combined,B_hsv,RandomForest,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 3}",0.9251114310493328,0.0281700185641766,0.8337947335130996,0.8231854838709678
+combined,B_hsv,SVM,raw,all,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9185313560969772,0.03645562012376,0.8375915447848831,0.8294354838709678
+combined,B_hsv,XGBoost,clahe,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.906105595360193,0.0201500858676679,0.8100581743733146,0.7977822580645162
+combined,C_lab,DecisionTree,raw,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 1}",0.8571685544288284,0.0610866146300975,0.7914305476954034,0.7913306451612904
+combined,C_lab,KNN,clahe,20,"{""clf__n_neighbors"": 5, ""clf__weights"": ""distance""}",0.9234305170266464,0.0253413544195734,0.8478135061057263,0.8423387096774194
+combined,C_lab,LogisticRegression,raw,all,"{""clf__C"": 0.1}",0.9107535783191996,0.0271255653657712,0.8206218478151861,0.8106854838709678
+combined,C_lab,NaiveBayes,raw,20,{},0.8693867243867246,0.0410863056807428,0.8175276575276577,0.822983870967742
+combined,C_lab,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 1}",0.9180721530073168,0.0285240286879505,0.8196681749622925,0.8046370967741936
+combined,C_lab,SVM,clahe,all,"{""clf__C"": 1, ""clf__gamma"": 0.01}",0.9178475524074724,0.0293589986364069,0.834952659201825,0.829233870967742
+combined,C_lab,XGBoost,clahe,20,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9047691248671642,0.0297139201392577,0.8251822537862582,0.816733870967742
+combined,D_rgb_hsv,DecisionTree,clahe,all,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8700470668699477,0.0243732497324364,0.7996059113300493,0.7977822580645162
+combined,D_rgb_hsv,KNN,raw,20,"{""clf__n_neighbors"": 11, ""clf__weights"": ""uniform""}",0.912362524928146,0.0449255531205917,0.8387945523036802,0.8356854838709677
+combined,D_rgb_hsv,LogisticRegression,clahe,20,"{""clf__C"": 0.1}",0.9137053070386404,0.0263204596161872,0.8285033962453318,0.8171370967741935
+combined,D_rgb_hsv,NaiveBayes,raw,20,{},0.7379065264808959,0.198015303667502,0.715812257917521,0.7653225806451613
+combined,D_rgb_hsv,RandomForest,clahe,20,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 3}",0.9146523333509634,0.0271365544481646,0.8127485027040604,0.7973790322580646
+combined,D_rgb_hsv,SVM,clahe,35,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9185029146793852,0.0333754636137962,0.8368929769564979,0.8296370967741936
+combined,D_rgb_hsv,XGBoost,clahe,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.910826134333597,0.0247750850380848,0.821538927965074,0.8106854838709678
+combined,E_rgb_lab,DecisionTree,clahe,all,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8507962782646328,0.0873152819024979,0.7796081396081396,0.778225806451613
+combined,E_rgb_lab,KNN,clahe,20,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9208534653050904,0.044180070743147,0.8743603485146375,0.880241935483871
+combined,E_rgb_lab,LogisticRegression,clahe,all,"{""clf__C"": 0.1}",0.9134718687068945,0.0348795384638711,0.8271910514402172,0.816733870967742
+combined,E_rgb_lab,NaiveBayes,raw,20,{},0.8474392274392274,0.0525324235999625,0.8065060865060865,0.8165322580645162
+combined,E_rgb_lab,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 1}",0.9199041041557235,0.0253173608283315,0.8229076367389061,0.810483870967742
+combined,E_rgb_lab,SVM,clahe,35,"{""clf__C"": 1, ""clf__gamma"": 0.1}",0.9179892355095468,0.0333890070071674,0.8204267352874164,0.804233870967742
+combined,E_rgb_lab,XGBoost,clahe,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.05}",0.904407096171802,0.0235561452402111,0.823657900946116,0.816733870967742
+combined,F_hsv_lab,DecisionTree,clahe,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8623317899371307,0.0963041798264551,0.7873891757762725,0.7848790322580645
+combined,F_hsv_lab,KNN,raw,35,"{""clf__n_neighbors"": 11, ""clf__weights"": ""uniform""}",0.9185313560969772,0.03645562012376,0.8375915447848831,0.8294354838709678
+combined,F_hsv_lab,LogisticRegression,clahe,35,"{""clf__C"": 0.1}",0.9107535783191996,0.0271255653657712,0.8206218478151861,0.8106854838709678
+combined,F_hsv_lab,NaiveBayes,raw,20,{},0.8373246853983154,0.0710442595955377,0.8028774666194021,0.8165322580645162
+combined,F_hsv_lab,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 12, ""clf__min_samples_leaf"": 3}",0.922960102960103,0.0231795470320682,0.8426808406647117,0.841733870967742
+combined,F_hsv_lab,SVM,raw,all,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9158677335703412,0.0327317487692589,0.831570039408539,0.8231854838709678
+combined,F_hsv_lab,XGBoost,raw,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9105621673766244,0.0376169736752978,0.8378515737136427,0.8298387096774194
+combined,G_rgb_hsv_lab,DecisionTree,raw,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8495281542764379,0.0946915942112977,0.7910105580693816,0.7975806451612903
+combined,G_rgb_hsv_lab,KNN,raw,20,"{""clf__n_neighbors"": 5, ""clf__weights"": ""distance""}",0.9187014725714416,0.053358235148161,0.8537945523036801,0.848991935483871
+combined,G_rgb_hsv_lab,LogisticRegression,raw,35,"{""clf__C"": 0.1}",0.9092170896774476,0.0314892562165476,0.8314263322884013,0.8294354838709678
+combined,G_rgb_hsv_lab,NaiveBayes,raw,20,{},0.8454941744913121,0.048418840388395,0.800635708377644,0.8100806451612904
+combined,G_rgb_hsv_lab,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 12, ""clf__min_samples_leaf"": 1}",0.9228189652102696,0.0273788968227945,0.8290350877192983,0.8171370967741935
+combined,G_rgb_hsv_lab,SVM,clahe,35,"{""clf__C"": 1, ""clf__gamma"": 0.1}",0.918228123452004,0.0483671544286127,0.8523809523809524,0.8487903225806452
+combined,G_rgb_hsv_lab,XGBoost,raw,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9074811497255452,0.0297690307160803,0.8314476328269432,0.8231854838709678
+combined,H_all,DecisionTree,clahe,all,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.845994005994006,0.0836748282889733,0.7682236759656116,0.7661290322580646
+combined,H_all,KNN,clahe,35,"{""clf__n_neighbors"": 5, ""clf__weights"": ""distance""}",0.9246684233640756,0.0353403347450457,0.865050505050505,0.8673387096774194
+combined,H_all,LogisticRegression,clahe,35,"{""clf__C"": 0.1}",0.9135717473654388,0.0336477355295477,0.8271372879993569,0.8169354838709678
+combined,H_all,NaiveBayes,clahe,all,{},0.8997625873282086,0.0268822629328457,0.8134248781182164,0.8044354838709677
+combined,H_all,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 3}",0.9223602445066008,0.0258986708172698,0.8278987240829346,0.816733870967742
+combined,H_all,SVM,clahe,all,"{""clf__C"": 1, ""clf__gamma"": ""scale""}",0.9185016229469872,0.0303738104161148,0.8374813694578,0.8296370967741936
+combined,H_all,XGBoost,raw,20,"{""clf__n_estimators"": 150, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.05}",0.9077742832346412,0.0259305942503048,0.8443808777429467,0.8481854838709678
+forniceal,A_rgb,DecisionTree,clahe,20,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 5}",0.8302280793501161,0.0942019781088211,0.7673522167487684,0.7715725806451613
+forniceal,A_rgb,KNN,clahe,20,"{""clf__n_neighbors"": 5, ""clf__weights"": ""distance""}",0.8933996143216897,0.0273141332681843,0.7866609488745713,0.7659274193548388
+forniceal,A_rgb,LogisticRegression,clahe,all,"{""clf__C"": 1}",0.91925072879948,0.0427898068807474,0.8522942157953282,0.854233870967742
+forniceal,A_rgb,NaiveBayes,clahe,20,{},0.4920114607614607,0.2872809452421743,0.5102898550724638,0.6772177419354839
+forniceal,A_rgb,RandomForest,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 1}",0.8977192201135026,0.0242181176741093,0.8085194474455933,0.7977822580645162
+forniceal,A_rgb,SVM,clahe,all,"{""clf__C"": 3, ""clf__gamma"": 0.01}",0.9110881841985792,0.0289317410118773,0.8200040465506998,0.8102822580645161
+forniceal,A_rgb,XGBoost,raw,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.8962442450705362,0.0378483233516852,0.7918872346291701,0.7723790322580646
+forniceal,B_hsv,DecisionTree,raw,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8612686092428226,0.0187616036228555,0.7881863799283154,0.7731854838709677
+forniceal,B_hsv,KNN,raw,all,"{""clf__n_neighbors"": 11, ""clf__weights"": ""uniform""}",0.9064674207386558,0.0439350212719528,0.8315048897971099,0.8233870967741936
+forniceal,B_hsv,LogisticRegression,clahe,20,"{""clf__C"": 1}",0.9132135183505046,0.0279099283911116,0.8240184099055068,0.8163306451612904
+forniceal,B_hsv,NaiveBayes,raw,20,{},0.6729823384752962,0.2514103191943889,0.6820998744325317,0.7715725806451613
+forniceal,B_hsv,RandomForest,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 3}",0.903926921032184,0.0311167686403116,0.8389679643569586,0.8360887096774194
+forniceal,B_hsv,SVM,raw,all,"{""clf__C"": 1, ""clf__gamma"": 0.01}",0.9154970469879132,0.0378868378557373,0.8298655253493964,0.8227822580645162
+forniceal,B_hsv,XGBoost,raw,20,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.8913592446201142,0.037024865886207,0.8111111111111111,0.804233870967742
+forniceal,C_lab,DecisionTree,clahe,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8526598026598027,0.0533506773036007,0.7485986777794927,0.7221774193548388
+forniceal,C_lab,KNN,clahe,all,"{""clf__n_neighbors"": 11, ""clf__weights"": ""distance""}",0.9106088662626852,0.0271514212390987,0.8513449768622182,0.8546370967741936
+forniceal,C_lab,LogisticRegression,clahe,20,"{""clf__C"": 0.1}",0.916193829644534,0.0214363957758241,0.8318596065449295,0.822983870967742
+forniceal,C_lab,NaiveBayes,clahe,20,{},0.8683752268642332,0.0889414299203906,0.8346744603662748,0.847983870967742
+forniceal,C_lab,RandomForest,clahe,20,"{""clf__n_estimators"": 300, ""clf__max_depth"": 12, ""clf__min_samples_leaf"": 3}",0.911035099485804,0.020934747801358,0.8206406595668057,0.8102822580645161
+forniceal,C_lab,SVM,raw,20,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.916531796903525,0.0305986907840236,0.8337871851915233,0.8227822580645162
+forniceal,C_lab,XGBoost,clahe,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.1}",0.912909605570836,0.0177594470900417,0.8221537001897534,0.8165322580645162
+forniceal,D_rgb_hsv,DecisionTree,raw,20,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 5}",0.8690546789202938,0.0248762199417267,0.7513670721101061,0.7217741935483872
+forniceal,D_rgb_hsv,KNN,clahe,all,"{""clf__n_neighbors"": 5, ""clf__weights"": ""distance""}",0.9177029485038638,0.0367810449403426,0.8519669546140134,0.8546370967741936
+forniceal,D_rgb_hsv,LogisticRegression,clahe,all,"{""clf__C"": 1}",0.9146106711045154,0.0267848301459394,0.8126796245961332,0.7973790322580646
+forniceal,D_rgb_hsv,NaiveBayes,raw,20,{},0.5467966572405267,0.3317698197840451,0.5623263581884271,0.7270161290322581
+forniceal,D_rgb_hsv,RandomForest,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 3}",0.901762418867682,0.035295082088616,0.8237298691188635,0.8048387096774194
+forniceal,D_rgb_hsv,SVM,raw,all,"{""clf__C"": 1, ""clf__gamma"": 0.01}",0.9160525306012816,0.0421353974899566,0.8318596065449293,0.822983870967742
+forniceal,D_rgb_hsv,XGBoost,clahe,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.05}",0.8936483157976503,0.0261309050206289,0.8165911418330772,0.8106854838709678
+forniceal,E_rgb_lab,DecisionTree,clahe,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8491501226627085,0.0339138063753925,0.7564994370954125,0.740725806451613
+forniceal,E_rgb_lab,KNN,clahe,35,"{""clf__n_neighbors"": 11, ""clf__weights"": ""distance""}",0.9106088662626852,0.0271514212390987,0.8513449768622182,0.8546370967741936
+forniceal,E_rgb_lab,LogisticRegression,clahe,all,"{""clf__C"": 0.1}",0.9223316901941592,0.0255510443567726,0.8585595948360132,0.8608870967741936
+forniceal,E_rgb_lab,NaiveBayes,clahe,20,{},0.8591252675759717,0.0854687018148912,0.832088122605364,0.8481854838709678
+forniceal,E_rgb_lab,RandomForest,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 3}",0.9117256708599196,0.0269371546745622,0.8227042280932224,0.8106854838709678
+forniceal,E_rgb_lab,SVM,clahe,20,"{""clf__C"": 1, ""clf__gamma"": 0.01}",0.9160765965656956,0.0265424360600138,0.8323239271705404,0.8225806451612904
+forniceal,E_rgb_lab,XGBoost,clahe,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.1}",0.914427536576871,0.0141880941624432,0.8425361512791991,0.841733870967742
+forniceal,F_hsv_lab,DecisionTree,raw,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8793841983638465,0.0349586642504207,0.7724216959511077,0.7475806451612904
+forniceal,F_hsv_lab,KNN,clahe,all,"{""clf__n_neighbors"": 5, ""clf__weights"": ""distance""}",0.9129015843592968,0.0185979836639767,0.856520067426303,0.8608870967741936
+forniceal,F_hsv_lab,LogisticRegression,raw,all,"{""clf__C"": 0.1}",0.9200653594771244,0.0281591277816486,0.8236484628499147,0.810483870967742
+forniceal,F_hsv_lab,NaiveBayes,clahe,20,{},0.8209694313406946,0.1323833092112297,0.7865778474399164,0.8098790322580646
+forniceal,F_hsv_lab,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 12, ""clf__min_samples_leaf"": 3}",0.9004689754689755,0.0351179683159442,0.8132616487455196,0.804233870967742
+forniceal,F_hsv_lab,SVM,raw,all,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9175687289386604,0.0302511053845357,0.8524176821363755,0.8485887096774194
+forniceal,F_hsv_lab,XGBoost,clahe,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.1}",0.8887141300384723,0.026332781048044,0.8072503661296764,0.7977822580645162
+forniceal,G_rgb_hsv_lab,DecisionTree,raw,20,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 5}",0.8944791209228491,0.0438291554144842,0.8028284038295161,0.7858870967741935
+forniceal,G_rgb_hsv_lab,KNN,clahe,all,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.907667036978393,0.0147332095218944,0.8449516580825879,0.8481854838709678
+forniceal,G_rgb_hsv_lab,LogisticRegression,clahe,all,"{""clf__C"": 0.1}",0.9227679492849772,0.0265578264741224,0.8288235534139996,0.8171370967741935
+forniceal,G_rgb_hsv_lab,NaiveBayes,clahe,20,{},0.8311094479217906,0.1140777531669452,0.8068048349097341,0.8290322580645162
+forniceal,G_rgb_hsv_lab,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 3}",0.904534016119382,0.0274508960118324,0.8088172043010753,0.791733870967742
+forniceal,G_rgb_hsv_lab,SVM,raw,all,"{""clf__C"": 0.3, ""clf__gamma"": ""scale""}",0.9159803921568628,0.0316373627540284,0.8315899466534675,0.8233870967741936
+forniceal,G_rgb_hsv_lab,XGBoost,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.1}",0.8864536639394794,0.0299784264516135,0.8013848663404242,0.791733870967742
+forniceal,H_all,DecisionTree,clahe,all,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 1}",0.8275296188339667,0.053589934762437,0.7770212493599591,0.7850806451612904
+forniceal,H_all,KNN,clahe,all,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9077650470196446,0.0106214466685775,0.8460589289479232,0.8481854838709678
+forniceal,H_all,LogisticRegression,clahe,all,"{""clf__C"": 0.1}",0.9227679492849772,0.0265578264741224,0.8288235534139996,0.8171370967741935
+forniceal,H_all,NaiveBayes,clahe,35,{},0.8529298261143697,0.0806445369414419,0.7840646075940192,0.7735887096774194
+forniceal,H_all,RandomForest,raw,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 3}",0.9031604868561388,0.0375968719163383,0.8188530465949821,0.8106854838709678
+forniceal,H_all,SVM,raw,all,"{""clf__C"": 0.3, ""clf__gamma"": ""scale""}",0.9159803921568628,0.0316373627540284,0.8315899466534675,0.8233870967741936
+forniceal,H_all,XGBoost,clahe,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.883512164779394,0.0283680534860343,0.7953506801311552,0.7848790322580645
+palpebral,A_rgb,DecisionTree,clahe,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8785053782075819,0.0514622232850298,0.816994367639529,0.8210227272727273
+palpebral,A_rgb,KNN,clahe,35,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9221636417123928,0.0495989750189419,0.8590366400377525,0.8642045454545455
+palpebral,A_rgb,LogisticRegression,clahe,all,"{""clf__C"": 1}",0.921530634533288,0.0472211587605328,0.845026525198939,0.8397727272727273
+palpebral,A_rgb,NaiveBayes,clahe,20,{},0.6283514818372546,0.0635070652740538,0.675160005855658,0.7587121212121212
+palpebral,A_rgb,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 3}",0.9184770944507624,0.0427859099882718,0.8379107745093343,0.8333333333333334
+palpebral,A_rgb,SVM,raw,20,"{""clf__C"": 10, ""clf__gamma"": 0.01}",0.9246160944224008,0.0482187271916327,0.8646577004752756,0.8702651515151516
+palpebral,A_rgb,XGBoost,raw,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9037348367703736,0.0358634717761714,0.8075323959194927,0.7964015151515151
+palpebral,B_hsv,DecisionTree,raw,all,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8863912836515576,0.0456123416740281,0.8149193548387096,0.8208333333333332
+palpebral,B_hsv,KNN,raw,35,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9183503552037594,0.0603393118390647,0.8523092677931388,0.8522727272727273
+palpebral,B_hsv,LogisticRegression,clahe,35,"{""clf__C"": 10}",0.9256538653396026,0.0415088687022958,0.8509949326412063,0.8520833333333332
+palpebral,B_hsv,NaiveBayes,clahe,20,{},0.7804418868996874,0.053244563777981,0.7622477650063857,0.7895833333333333
+palpebral,B_hsv,RandomForest,clahe,20,"{""clf__n_estimators"": 300, ""clf__max_depth"": 12, ""clf__min_samples_leaf"": 3}",0.9162076296779492,0.0475545691411792,0.8334822167080231,0.8274621212121211
+palpebral,B_hsv,SVM,raw,all,"{""clf__C"": 10, ""clf__gamma"": 0.01}",0.924505984054735,0.0471382940344843,0.8639608824619949,0.8702651515151516
+palpebral,B_hsv,XGBoost,raw,20,"{""clf__n_estimators"": 300, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9170051057922912,0.0459897985933987,0.8479411764705882,0.8518939393939394
+palpebral,C_lab,DecisionTree,clahe,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8845213932170454,0.0491513542279311,0.8117434715821812,0.8149621212121211
+palpebral,C_lab,KNN,clahe,all,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9249249567647296,0.0469363766336734,0.865080590634474,0.8706439393939395
+palpebral,C_lab,LogisticRegression,raw,35,"{""clf__C"": 0.1}",0.9212066563107592,0.0479000226226939,0.8436439123392464,0.8395833333333333
+palpebral,C_lab,NaiveBayes,clahe,20,{},0.8627037416313739,0.1112625312310975,0.8173127873239109,0.8327651515151515
+palpebral,C_lab,RandomForest,clahe,35,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 3}",0.9030927120723602,0.0469273402188913,0.8225806451612904,0.8151515151515152
+palpebral,C_lab,SVM,raw,20,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9259063182338664,0.0424815396568988,0.8527881329605467,0.8518939393939394
+palpebral,C_lab,XGBoost,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9118481842424666,0.040536025165876,0.8381362007168459,0.8393939393939395
+palpebral,D_rgb_hsv,DecisionTree,raw,20,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 5}",0.8851805658915441,0.039748105742109,0.8300630329996291,0.8393939393939395
+palpebral,D_rgb_hsv,KNN,raw,all,"{""clf__n_neighbors"": 11, ""clf__weights"": ""distance""}",0.9268053394809516,0.039687557949458,0.8687189469781238,0.8763257575757576
+palpebral,D_rgb_hsv,LogisticRegression,raw,20,"{""clf__C"": 10}",0.9263147804287488,0.0444916138767931,0.8539905938372071,0.8522727272727273
+palpebral,D_rgb_hsv,NaiveBayes,clahe,20,{},0.7192247579076223,0.1412457673462067,0.7187068004459308,0.7710227272727272
+palpebral,D_rgb_hsv,RandomForest,clahe,20,"{""clf__n_estimators"": 300, ""clf__max_depth"": 12, ""clf__min_samples_leaf"": 3}",0.921530634533288,0.0472211587605328,0.845026525198939,0.8397727272727273
+palpebral,D_rgb_hsv,SVM,clahe,all,"{""clf__C"": 1, ""clf__gamma"": 0.1}",0.9253397750419786,0.0380115762848988,0.8506093189964158,0.8518939393939394
+palpebral,D_rgb_hsv,XGBoost,clahe,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9147116532464952,0.048308396586687,0.8431950844854071,0.8460227272727273
+palpebral,E_rgb_lab,DecisionTree,clahe,20,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.886868811057421,0.0468783273436493,0.8172607129614915,0.8212121212121211
+palpebral,E_rgb_lab,KNN,clahe,35,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9229993294179508,0.0547844161678592,0.8615975422427036,0.8645833333333334
+palpebral,E_rgb_lab,LogisticRegression,raw,20,"{""clf__C"": 1}",0.9233837957113435,0.0415816409805316,0.8474851026575164,0.8456439393939394
+palpebral,E_rgb_lab,NaiveBayes,raw,20,{},0.8725396825396826,0.0859208106392288,0.820562615401325,0.8329545454545455
+palpebral,E_rgb_lab,RandomForest,clahe,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 3}",0.9144158411053098,0.0513891082146241,0.8309724609835845,0.8212121212121211
+palpebral,E_rgb_lab,SVM,clahe,20,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9259063182338664,0.0424815396568988,0.8527881329605467,0.8518939393939394
+palpebral,E_rgb_lab,XGBoost,clahe,35,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9176618759227454,0.029535463401114,0.8335858585858587,0.8335227272727274
+palpebral,F_hsv_lab,DecisionTree,raw,35,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8823568910525432,0.0510816849521301,0.8076164874551971,0.8089015151515152
+palpebral,F_hsv_lab,KNN,clahe,all,"{""clf__n_neighbors"": 11, ""clf__weights"": ""uniform""}",0.9216281498890192,0.040369298062339,0.8574999999999999,0.8640151515151515
+palpebral,F_hsv_lab,LogisticRegression,clahe,35,"{""clf__C"": 0.1}",0.9256938357979386,0.0442750061040951,0.8518310468421703,0.8517045454545455
+palpebral,F_hsv_lab,NaiveBayes,raw,20,{},0.8847550034506557,0.066074966063285,0.8295573243960341,0.8392045454545455
+palpebral,F_hsv_lab,RandomForest,raw,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 3}",0.9119981112200792,0.0473538646527975,0.8374768558449773,0.8393939393939395
+palpebral,F_hsv_lab,SVM,raw,all,"{""clf__C"": 3, ""clf__gamma"": ""scale""}",0.9269904561044244,0.0437262570769528,0.8691221727845754,0.8765151515151516
+palpebral,F_hsv_lab,XGBoost,clahe,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9188991410651128,0.0485486209012462,0.8390736145574855,0.8337121212121211
+palpebral,G_rgb_hsv_lab,DecisionTree,raw,35,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8843462885348984,0.0438746310229506,0.8119576826584612,0.8151515151515152
+palpebral,G_rgb_hsv_lab,KNN,raw,all,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9223674120076962,0.0494666277682553,0.8595633492551636,0.8643939393939395
+palpebral,G_rgb_hsv_lab,LogisticRegression,clahe,35,"{""clf__C"": 10}",0.9280784291890836,0.0416133446697774,0.8570461006056111,0.8579545454545455
+palpebral,G_rgb_hsv_lab,NaiveBayes,raw,20,{},0.8847550034506557,0.066074966063285,0.8295573243960341,0.8392045454545455
+palpebral,G_rgb_hsv_lab,RandomForest,raw,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": 6, ""clf__min_samples_leaf"": 1}",0.9136438858098576,0.0436690578974388,0.8274069478908188,0.8214015151515153
+palpebral,G_rgb_hsv_lab,SVM,raw,all,"{""clf__C"": 3, ""clf__gamma"": 0.01}",0.9269125001598816,0.0449796664242281,0.8692028179458658,0.8763257575757576
+palpebral,G_rgb_hsv_lab,XGBoost,clahe,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.1}",0.9156972189580884,0.0355183279388306,0.8307017543859649,0.8276515151515152
+palpebral,H_all,DecisionTree,clahe,35,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}",0.8827316584608825,0.0523820455082636,0.8088738738738739,0.809090909090909
+palpebral,H_all,KNN,clahe,20,"{""clf__n_neighbors"": 7, ""clf__weights"": ""distance""}",0.9292230456360862,0.0309665064538914,0.8595211431835459,0.8585227272727274
+palpebral,H_all,LogisticRegression,clahe,20,"{""clf__C"": 1}",0.9319822871192734,0.0296716270677891,0.8481850765721735,0.8456439393939394
+palpebral,H_all,NaiveBayes,raw,20,{},0.8943455290604548,0.052302959788797,0.8332971275273179,0.8393939393939395
+palpebral,H_all,RandomForest,raw,all,"{""clf__n_estimators"": 300, ""clf__max_depth"": null, ""clf__min_samples_leaf"": 3}",0.916307508336494,0.0466527433356833,0.833428453267163,0.8274621212121211
+palpebral,H_all,SVM,raw,all,"{""clf__C"": 10, ""clf__gamma"": 0.01}",0.9295439936280566,0.0430565376067017,0.8751557285873192,0.8823863636363637
+palpebral,H_all,XGBoost,clahe,all,"{""clf__n_estimators"": 150, ""clf__max_depth"": 2, ""clf__learning_rate"": 0.05}",0.9044833427442124,0.0398321522606174,0.8212987012987014,0.8214015151515153

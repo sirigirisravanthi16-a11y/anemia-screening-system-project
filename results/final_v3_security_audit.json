@@ -1,0 +1,29 @@
+{
+  "audited_at_utc": "2026-09-22T08:55:41+00:00",
+  "scope": "all project *.py files, including V3 scripts (scanner self-scan excluded)",
+  "n_files_scanned": 25,
+  "checks": [
+    "hardcoded secrets",
+    "api keys",
+    "credentials",
+    "unsafe pickle loading",
+    "arbitrary code execution",
+    "path traversal",
+    "unrestricted file access",
+    "unsafe subprocess calls",
+    "unsafe deserialization",
+    "accidental data exposure"
+  ],
+  "blocking_findings": [],
+  "informational_findings": [
+    {
+      "file": "src/build_metadata.py",
+      "line": 12,
+      "rule": "dynamic_import",
+      "severity": "INFO",
+      "snippet": "rt pandas as pd  sys.path.insert(0, str(__import__(\"pathlib\").Path(__file__).resolve().pare"
+    }
+  ],
+  "verdict": "PASS",
+  "notes": "joblib.load used only on this project's own artifacts (final_v2_model.joblib, final_v3_model.joblib); no network code; no secrets; V3 adds no new execution surfaces"
+}

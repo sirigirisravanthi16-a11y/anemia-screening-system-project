@@ -1,0 +1,74 @@
+[stage A] 1599 tasks, 9726 already done
+[stage A] raw done (9726 rows)
+[stage A] clahe23 done (9726 rows)
+
+TOP-12 stage-A configs by CV F2:
+       model    selector  k  threshold    cv_f2  cv_accuracy  cv_recall  cv_specificity
+      HistGB        none  0       0.15 0.926966     0.876543   0.970588        0.808511
+      HistGB        none  0       0.15 0.926966     0.876543   0.970588        0.808511
+     XGBoost l1_logistic 50       0.30 0.924370     0.870370   0.970588        0.797872
+RandomForest l1_logistic 30       0.30 0.921788     0.864198   0.970588        0.787234
+RandomForest l1_logistic 30       0.30 0.921788     0.864198   0.970588        0.787234
+RandomForest l1_logistic 30       0.30 0.921788     0.864198   0.970588        0.787234
+     XGBoost l1_logistic 30       0.35 0.921788     0.864198   0.970588        0.787234
+     XGBoost l1_logistic 30       0.35 0.921788     0.864198   0.970588        0.787234
+     XGBoost l1_logistic 30       0.35 0.921788     0.864198   0.970588        0.787234
+     XGBoost l1_logistic 50       0.30 0.921788     0.864198   0.970588        0.787234
+     XGBoost l1_logistic 30       0.25 0.919220     0.858025   0.970588        0.776596
+     XGBoost l1_logistic 30       0.25 0.919220     0.858025   0.970588        0.776596
+top-3 model families: ['XGBoost', 'RandomForest', 'HistGB']
+[stage B] 10368 tasks
+[stage B] 6/54 combos done
+[stage B] 12/54 combos done
+[stage B] 18/54 combos done
+[stage B] 24/54 combos done
+[stage B] 30/54 combos done
+[stage B] 36/54 combos done
+[stage B] 42/54 combos done
+[stage B] 48/54 combos done
+[stage B] 54/54 combos done
+[stage B] all 54 combos done
+
+TOP-10 after stage B:
+stage        model       roi mask_variant preprocessing    selector  k  threshold    cv_f2  cv_accuracy  cv_recall  cv_specificity
+    A       HistGB palpebral         full       clahe23        none  0       0.15 0.926966     0.876543   0.970588        0.808511
+    A       HistGB palpebral         full       clahe23        none  0       0.15 0.926966     0.876543   0.970588        0.808511
+    B      XGBoost palpebral      central       clahe18        none  0       0.20 0.926966     0.876543   0.970588        0.808511
+    B       HistGB palpebral         full       clahe23        none  0       0.15 0.926966     0.876543   0.970588        0.808511
+    B       HistGB palpebral         full       clahe23        none  0       0.15 0.926966     0.876543   0.970588        0.808511
+    B      XGBoost palpebral      central       clahe18        none  0       0.25 0.924370     0.870370   0.970588        0.797872
+    B      XGBoost palpebral      central       clahe18        none  0       0.20 0.924370     0.870370   0.970588        0.797872
+    A      XGBoost palpebral         full       clahe23 l1_logistic 50       0.30 0.924370     0.870370   0.970588        0.797872
+    A RandomForest palpebral         full       clahe23 l1_logistic 30       0.30 0.921788     0.864198   0.970588        0.787234
+    A RandomForest palpebral         full       clahe23 l1_logistic 30       0.30 0.921788     0.864198   0.970588        0.787234
+[stage C] SMOTE tasks done (24)
+
+TOP-10 final dev-CV (model_selection_table):
+stage        model       roi mask_variant preprocessing    selector  k  smote  threshold    cv_f2  cv_accuracy  cv_recall  cv_specificity
+    A       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    A       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    B      XGBoost palpebral      central       clahe18        none  0  False       0.20 0.926966     0.876543   0.970588        0.808511
+    B       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    B       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    B      XGBoost palpebral      central       clahe18        none  0  False       0.25 0.924370     0.870370   0.970588        0.797872
+    B      XGBoost palpebral      central       clahe18        none  0  False       0.20 0.924370     0.870370   0.970588        0.797872
+    A      XGBoost palpebral         full       clahe23 l1_logistic 50  False       0.30 0.924370     0.870370   0.970588        0.797872
+    A RandomForest palpebral         full       clahe23 l1_logistic 30  False       0.30 0.921788     0.864198   0.970588        0.787234
+    A RandomForest palpebral         full       clahe23 l1_logistic 30  False       0.30 0.921788     0.864198   0.970588        0.787234
+[stage D] threshold table: 95 rows, 2 configs
+[stage E] skipped: fewer than 2 candidate members
+
+TOP-10 after stage E:
+stage        model       roi mask_variant preprocessing    selector  k  smote  threshold    cv_f2  cv_accuracy  cv_recall  cv_specificity
+    A       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    A       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    B      XGBoost palpebral      central       clahe18        none  0  False       0.20 0.926966     0.876543   0.970588        0.808511
+    B       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    B       HistGB palpebral         full       clahe23        none  0  False       0.15 0.926966     0.876543   0.970588        0.808511
+    B      XGBoost palpebral      central       clahe18        none  0  False       0.25 0.924370     0.870370   0.970588        0.797872
+    B      XGBoost palpebral      central       clahe18        none  0  False       0.20 0.924370     0.870370   0.970588        0.797872
+    A      XGBoost palpebral         full       clahe23 l1_logistic 50  False       0.30 0.924370     0.870370   0.970588        0.797872
+    A RandomForest palpebral         full       clahe23 l1_logistic 30  False       0.30 0.921788     0.864198   0.970588        0.787234
+    A RandomForest palpebral         full       clahe23 l1_logistic 30  False       0.30 0.921788     0.864198   0.970588        0.787234
+
+wrote best_config.json (pre-lock)

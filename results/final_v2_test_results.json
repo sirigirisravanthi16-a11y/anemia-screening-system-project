@@ -1,0 +1,73 @@
+{
+  "evaluated_at_utc": "2026-09-22T08:00:58+00:00",
+  "protocol": "ONE-SHOT: single evaluation of the locked model on the untouched test set",
+  "locked_config": {
+    "model": "HistGB",
+    "roi": "palpebral",
+    "mask_variant": "full",
+    "preprocessing": "clahe23",
+    "selector": "none",
+    "k": 0,
+    "threshold": 0.15,
+    "params": {
+      "lr": 0.1,
+      "md": null,
+      "mln": 15
+    },
+    "seed": 42
+  },
+  "test_set": {
+    "n_subjects": 55,
+    "n_anemic": 23,
+    "n_non_anemic": 32,
+    "country_counts": {
+      "Italy": 31,
+      "India": 24
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.836364,
+    "balanced_accuracy": 0.841033,
+    "precision": 0.769231,
+    "recall_sensitivity": 0.869565,
+    "specificity": 0.8125,
+    "f1": 0.816327,
+    "f2": 0.847458,
+    "roc_auc": 0.922554
+  },
+  "confusion_matrix": {
+    "tp": 20,
+    "fp": 6,
+    "fn": 3,
+    "tn": 26
+  },
+  "counts": {
+    "correct": 46,
+    "incorrect": 9,
+    "correct_fraction": "46/55",
+    "accuracy_percent_exact": 83.64
+  },
+  "accuracy_target": {
+    "target": "test accuracy >= 0.90",
+    "correct_of_total": "46/55",
+    "percent": 83.64,
+    "achieved": false
+  },
+  "confidence_intervals_95": {
+    "method": "Wilson score interval (small-sample appropriate)",
+    "accuracy": [
+      0.7174,
+      0.9114
+    ],
+    "sensitivity": [
+      0.6787,
+      0.9546
+    ],
+    "specificity": [
+      0.6469,
+      0.9111
+    ],
+    "note": "wide intervals reflect the small 55-subject test set; point estimates should not be over-interpreted"
+  },
+  "limitations": "single 55-subject holdout; wide CIs; not a medical diagnostic system; no model change after this evaluation"
+}

@@ -1,0 +1,4 @@
+version,model,metric_scope,cv_f2,test_accuracy,test_f2,test_sensitivity,test_specificity,test_f1,test_roc_auc,test_threshold
+V1,LogisticRegression,"final test (n=55), recorded",0.932,0.7818,0.9055,1.0,0.625,0.7797,0.8927,0.25
+V2,HistGradientBoosting,"final test (n=55), one-shot locked",0.927,0.836364,0.847458,0.869565,0.8125,0.816327,0.922554,0.15
+V3,HistGB,"final test (n=55), one-shot locked",0.927,0.8364,0.8475,0.8696,0.8125,0.8163,0.9226,0.15

@@ -1,0 +1,9 @@
+experiment,roi,model,preprocess,k_features,params,cv_F2_mean,cv_F2_std,cv_F1_mean,cv_acc_mean
+A_rgb,palpebral,SVM,raw,20,"{""clf__C"": 10, ""clf__gamma"": 0.01}",0.9246160944224008,0.0482187271916327,0.8646577004752756,0.8702651515151516
+B_hsv,palpebral,LogisticRegression,clahe,35,"{""clf__C"": 10}",0.9256538653396026,0.0415088687022958,0.8509949326412063,0.8520833333333332
+C_lab,palpebral,SVM,raw,20,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9259063182338664,0.0424815396568988,0.8527881329605467,0.8518939393939394
+D_rgb_hsv,palpebral,KNN,raw,all,"{""clf__n_neighbors"": 11, ""clf__weights"": ""distance""}",0.9268053394809516,0.039687557949458,0.8687189469781238,0.8763257575757576
+E_rgb_lab,palpebral,SVM,clahe,20,"{""clf__C"": 0.3, ""clf__gamma"": 0.01}",0.9259063182338664,0.0424815396568988,0.8527881329605467,0.8518939393939394
+F_hsv_lab,palpebral,SVM,raw,all,"{""clf__C"": 3, ""clf__gamma"": ""scale""}",0.9269904561044244,0.0437262570769528,0.8691221727845754,0.8765151515151516
+G_rgb_hsv_lab,palpebral,LogisticRegression,clahe,35,"{""clf__C"": 10}",0.9280784291890836,0.0416133446697774,0.8570461006056111,0.8579545454545455
+H_all,palpebral,LogisticRegression,clahe,20,"{""clf__C"": 1}",0.9319822871192734,0.0296716270677891,0.8481850765721735,0.8456439393939394

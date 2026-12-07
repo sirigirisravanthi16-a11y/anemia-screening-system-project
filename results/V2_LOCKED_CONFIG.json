@@ -1,0 +1,54 @@
+{
+  "locked_at_utc": "2026-09-22T08:00:57+00:00",
+  "model": "HistGB",
+  "model_parameters": {
+    "lr": 0.1,
+    "md": null,
+    "mln": 15
+  },
+  "model_parameters_note": "md=null means HistGradientBoostingClassifier default (no max_depth limit); lr=learning_rate; mln=max_leaf_nodes",
+  "roi": "palpebral",
+  "mask_variant": "full",
+  "preprocessing": "clahe23",
+  "selector": "none",
+  "k": 0,
+  "smote": false,
+  "decision_threshold": 0.15,
+  "random_seed": 42,
+  "cv_metrics": {
+    "cv_accuracy": 0.876543,
+    "cv_balanced_accuracy": 0.889549,
+    "cv_precision": 0.785714,
+    "cv_recall": 0.970588,
+    "cv_specificity": 0.808511,
+    "cv_f1": 0.868421,
+    "cv_f2": 0.926966,
+    "cv_roc_auc": 0.891427
+  },
+  "cv_protocol": "5-fold StratifiedGroupKFold (seed 42) on the development partition only; threshold chosen on OOF dev predictions",
+  "dataset": {
+    "name": "EYES-DEFY-ANEMIA (IEEE DataPort, DOI 10.21227/t5s2-4j73)",
+    "n_subjects_total": 217,
+    "dev_subjects": 162,
+    "test_subjects": 55,
+    "excluded_no_hb": 1,
+    "split": "patient-level 75/25 holdout, seed 42, stratified by country x anemia_label; frozen in data/processed/splits/{dev,test}_split.csv"
+  },
+  "software_versions": {
+    "python": "3.13.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "sklearn": "1.9.0",
+    "xgboost": "3.4.0",
+    "opencv": "4.13.0",
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.11.2"
+  },
+  "locked_from": {
+    "path": "results/v2_experiments/best_config.json",
+    "sha256": "d57888119d00c52659ce765ef70a8710b03df4daa4edb028a124812216e16a4d"
+  },
+  "notes": "Locked configuration for one-shot final evaluation; the configuration hash above refers to the search output snapshot. Locked before any test-set evaluation; research screening model, not a medical diagnostic system."
+}

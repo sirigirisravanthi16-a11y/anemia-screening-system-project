@@ -1,0 +1,31 @@
+# --- never commit (license / bulk / transient) ---
+data/raw/
+data/features/
+data/processed/metadata.csv
+data/processed/splits/
+data/splits/
+archive (4).zip
+ESAM-main.zip
+reference/
+**/__pycache__/
+*.pyc
+*.log
+.pytest_cache/
+.firebase/
+.tools/
+
+# unrelated skill / utility files
+Universal_Production_Website_Engineering_Skill.md
+
+# final archive is a build artifact of scripts/build_final_archive.py
+FINAL_PROJECT_ARCHIVE.zip
+
+# historical bulky intermediates (results preserved on disk, not in git)
+results/v2_search_log.txt
+results/v2_search_log3.txt
+results/v2_search_log4.txt
+results/v2_search_log.txt
+results/cv_results_partial.csv
+
+# V5 build artifacts
+results/web_inference/web_features.csv

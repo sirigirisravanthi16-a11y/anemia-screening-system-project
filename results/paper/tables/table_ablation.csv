@@ -1,0 +1,7 @@
+variant,roi,mask,preprocessing,n_features,threshold,accuracy,balanced_accuracy,sensitivity,specificity,f1,f2,roc_auc
+baseline_v2,palpebral,full,clahe23,324,0.15,0.8765,0.8895,0.9706,0.8085,0.8684,0.927,0.8914
+no_clahe,palpebral,full,raw,328,0.1,0.8272,0.8429,0.9412,0.7447,0.8205,0.8889,0.8727
+alt_roi_forniceal,forniceal,full,clahe23,324,0.05,0.7595,0.7794,0.9104,0.6484,0.7625,0.8449,0.8339
+plus_quality,palpebral,full,clahe23,345,0.05,0.858,0.8736,0.9706,0.7766,0.8516,0.9192,0.893
+plus_spatial,palpebral,full,clahe23,348,0.05,0.858,0.8716,0.9559,0.7872,0.8497,0.9104,0.9069
+plus_quality_spatial,palpebral,full,clahe23,369,0.05,0.8457,0.8589,0.9412,0.7766,0.8366,0.8964,0.8977

@@ -1,0 +1,41 @@
+{
+  "configuration": {
+    "model": "LogisticRegression",
+    "roi": "palpebral",
+    "preprocess": "clahe",
+    "experiment": "H_all",
+    "k_features": 20,
+    "params": {
+      "clf__C": 1
+    },
+    "threshold": 0.25,
+    "seed": 42,
+    "test_size": 0.25,
+    "cv_F2_mean": 0.932,
+    "cv_F2_std": 0.03
+  },
+  "test_metrics": {
+    "accuracy": 0.7636363636363637,
+    "balanced_accuracy": 0.796875,
+    "precision": 0.6388888888888888,
+    "recall": 1.0,
+    "specificity": 0.59375,
+    "F1": 0.7796610169491526,
+    "F2": 0.8984375,
+    "roc_auc": 0.889945652173913,
+    "n_test": 55,
+    "n_test_anemic": 23,
+    "tn": 19,
+    "fp": 13,
+    "fn": 0,
+    "tp": 23,
+    "v1_recorded": {
+      "accuracy": 0.7818,
+      "F2": 0.9055,
+      "recall": 1.0,
+      "roc_auc": 0.8927
+    },
+    "reproducibility_note": "V1 used an unseeded mutual_info_classif (non-deterministic selection, 18/20 overlap across runs). This snapshot refits with random_state=42 fixed in V2. Recorded V1 metrics retained verbatim."
+  },
+  "note": "V1 baseline snapshot; immutable"
+}

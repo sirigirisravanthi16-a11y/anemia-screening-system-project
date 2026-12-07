@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "test_size": 0.25,
+  "library_versions": {
+    "python": "3.13.2",
+    "sklearn": "1.9.0",
+    "opencv": "4.13.0",
+    "xgboost": "3.4.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.2"
+  },
+  "artifacts": {
+    "metadata": "G:\\t2\\data\\processed\\metadata.csv",
+    "features": [
+      "features_combined.csv",
+      "features_forniceal.csv",
+      "features_palpebral.csv"
+    ],
+    "cv_results": "results/cv_results.csv",
+    "lock": "results/lock.json",
+    "test_results": "results/test_results.json",
+    "final_model": "results/final_model.joblib"
+  },
+  "protocol": {
+    "split": "patient-level stratified holdout (country x label), seed 42",
+    "cv": "StratifiedGroupKFold(5) on training partition",
+    "selection": "MI SelectKBest (k=20/35/all) inside CV folds",
+    "threshold": "F2-optimal on training OOF predictions",
+    "final_test": "evaluated exactly once"
+  }
+}

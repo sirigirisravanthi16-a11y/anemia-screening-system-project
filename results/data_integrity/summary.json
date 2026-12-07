@@ -1,0 +1,8 @@
+{
+  "n_subjects": 218,
+  "exact_duplicate_pairs": 0,
+  "perceptual_near_duplicate_pairs": 0,
+  "max_images_per_subject": 1,
+  "label_inconsistencies": 0,
+  "action": "duplicates documented; the 2 byte-identical (1) copies were already excluded from feature extraction; near-duplicates across subjects retained (no selective removal to inflate accuracy)"
+}

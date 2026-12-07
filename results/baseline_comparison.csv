@@ -1,0 +1,4 @@
+method,dataset,feature_type,metric,published_result,our_result,evaluation_protocol
+Colour-feature classical ML (EYES-DEFY authors' pipeline),EYES-DEFY-ANEMIA (authors' own eval),colour features from segmented conjunctiva,F2,0.864,,"PUBLISHED — Dimauro et al. 2023, BSPC 81:104489 (F2, not accuracy)"
+OUR: LogisticRegression + MI-selected 20 features,EYES-DEFY-ANEMIA (217 usable subjects),handcrafted RGB/HSV/Lab + ratios/gray/spatial,F2,,0.9055,"OUR EXPERIMENT — patient-level stratified holdout (seed 42), 5-fold group CV, test n=55, single locked evaluation"
+"OUR: same model, 5 holdout seeds",EYES-DEFY-ANEMIA (217 usable subjects),same,F2,,0.8882 ± 0.0473,OUR EXPERIMENT — holdout-seed sensitivity analysis

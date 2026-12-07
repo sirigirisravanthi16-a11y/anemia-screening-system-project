@@ -1,0 +1,18 @@
+{
+  "sha256": {
+    "src/config.py": "23aad3de98ea15ec37e6ae62ea6cb318aa49f4db2654a324869eec6b7bbf2eb2",
+    "src/extract_features.py": "5c4db33eea58e78b38b0a571d518787e5661bdde3a09be3b903b6b830a72dd9e",
+    "src/train_classifiers.py": "d1a74116a9e1c6b9775709c88f9edbc0217b27072c0c428404165bc16378c2c5",
+    "data/features/features_palpebral.csv": "75bdec21e58d837810b0320d93e25b8def758cc375872c28c02ce855f6c47656",
+    "data/processed/metadata.csv": "9974811caade6e88d4401ac9a8e9acaf980f130b5becdc65dc1e48bac7d11424",
+    "results/final_model.joblib": "cdea3e654aa5e7080f61db6ec8f3a4c518505a0f8fdbd17f0e75b50dba0dc2b2"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "sklearn": "1.9.0",
+    "opencv": "4.13.0",
+    "xgboost": "3.4.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.2"
+  }
+}

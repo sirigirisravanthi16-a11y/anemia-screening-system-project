@@ -1,0 +1,70 @@
+{
+  "evaluated_at_utc": "2026-09-22T08:53:42+00:00",
+  "protocol": "ONE-SHOT evaluation of the frozen V3 candidate on the untouched locked test set",
+  "locked_config_summary": {
+    "experiment": "A",
+    "model": "HistGB",
+    "selector": "none",
+    "k": 0,
+    "n_features": 324,
+    "threshold": 0.15,
+    "params": {
+      "lr": 0.1,
+      "md": null,
+      "mln": 15
+    }
+  },
+  "test_set": {
+    "n_subjects": 55,
+    "n_anemic": 23,
+    "n_non_anemic": 32,
+    "country_counts": {
+      "Italy": 31,
+      "India": 24
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.836364,
+    "balanced_accuracy": 0.841033,
+    "precision": 0.769231,
+    "recall_sensitivity": 0.869565,
+    "specificity": 0.8125,
+    "f1": 0.816327,
+    "f2": 0.847458,
+    "roc_auc": 0.922554
+  },
+  "confusion_matrix": {
+    "tp": 20,
+    "fp": 6,
+    "fn": 3,
+    "tn": 26
+  },
+  "counts": {
+    "correct": 46,
+    "incorrect": 9,
+    "correct_fraction": "46/55",
+    "accuracy_percent_exact": 83.64
+  },
+  "accuracy_target": {
+    "target": "test accuracy >= 0.90",
+    "correct_of_total": "46/55",
+    "percent": 83.64,
+    "achieved": false
+  },
+  "confidence_intervals_95": {
+    "method": "Wilson score interval",
+    "accuracy": [
+      0.7174,
+      0.9114
+    ],
+    "sensitivity": [
+      0.6787,
+      0.9546
+    ],
+    "specificity": [
+      0.6469,
+      0.9111
+    ]
+  },
+  "limitations": "single 55-subject holdout; wide CIs; research screening model, not a medical diagnostic system; no post-hoc changes"
+}
